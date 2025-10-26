@@ -1,0 +1,133 @@
+@charset 'UTF-8';
+#footer {
+  background-color: $color_main;
+  padding: 50px 0 0;
+  color: #fff;
+}
+#logo-bct {
+  margin-top: 16px;
+}
+#logo-footer {
+  text-align: center;
+  margin-bottom: 16px;
+  margin-top: 70px;
+  @include SP {
+    margin-top: 16px;
+  }
+  a {
+    display: inline-block;
+  }
+}
+.ttl-footer {
+  font-size: 16px;
+  font-weight: 800;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  @include SP {
+    margin-bottom: 10px;
+    border-bottom: 1px solid #ffffff2e;
+    padding-bottom: 10px;
+    position: relative;
+    &:after {
+      background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="15.556" height="15.556" viewBox="0 0 15.556 15.556"><path id="Path_8347" data-name="Path_8347" d="M0,0H10V10" transform="translate(7.071 0.707) rotate(45)" fill="none" stroke="%23fff" stroke-width="2"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right center;
+      width: 16px;
+      height: 16px;
+      content: '';
+      right: 0;
+      top: 10px;
+      position: absolute;
+      transform: rotate(90deg);
+      transition: 0.3s;
+    }
+    &.active {
+      &:after {
+      transform: rotate(-90deg);
+      }
+    }
+  }
+}
+.ul-footer {
+  li {
+    font-size: 14px;
+    line-height: 24px;
+    margin-bottom: 5px;
+    a {
+      color: #FFFEFE;
+
+    }
+  }
+}
+.box-footer {
+  @include flexbox();
+  @include flex-wrap(wrap);
+  @include justify-content(space-between);
+  position: relative;
+  @include SP {
+    padding-bottom: 9px;
+  }
+  &-left {
+    width: 100%;
+    max-width: 490px;
+    padding-right: 100px;
+    border-right: 1px solid #fff;
+    @include SP {
+      max-width: inherit;
+      border-right: none;
+      padding-right: 0;
+    }
+    h2, h3, h4, h5 {
+      font-size: 16px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    ul {
+      padding-left: 18px;
+      li {
+        font-size: 14px;
+        line-height: 24px;
+        margin-bottom: 5px;
+        list-style: disc;
+      }
+    }
+  }
+  &-right {
+    width: calc(100% - 490px);
+    padding-left: 100px;
+    @include flexbox();
+    @include flex-wrap(wrap);
+    @include justify-content(space-between);
+    @include max-screen(992px) {
+      padding-left: 40px;
+    }
+    @include SP {
+      width: 100%;
+      padding-left: 0;
+      .cont-footer {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.copyright {
+  background: #fff;
+  color: #239F40;
+  padding: 20px 0 20px;
+  position: relative;
+  margin-top: 50px;
+  text-align: center;
+  .txt-copyright {
+    color: #239F40;
+    @include font(12,15,"",500);
+  }
+  @include SP {
+    margin-top: 0;
+  }
+}
+.js-accordion {
+  @include SP {
+    display: none;
+  }
+}

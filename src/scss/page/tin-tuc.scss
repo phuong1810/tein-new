@@ -1,0 +1,30 @@
+@charset 'UTF-8';
+@import '../utility/*';
+
+.tin-tuc {
+  .sec-news02 {
+    margin-top: 50px;
+  }
+}
+.btn-dmnews {
+  padding: 0 20px 40px;
+  text-align: center;
+  margin-top: -40px;
+  @include SP {
+    margin-top: 0;
+  }
+  a {
+    display: inline-block;
+    border: 1px solid #ccc;
+    padding: 10px 30px;
+    border-radius: 5px;
+    text-transform: capitalize;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+    &:hover {
+      color: #239F40;
+      border-color: #239F40;
+    }
+  }
+}

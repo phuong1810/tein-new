@@ -1,0 +1,325 @@
+@charset 'UTF-8';
+@import '../utility/*';
+
+.slide {
+  margin-bottom: 73px;
+  @include SP {
+    margin-bottom: 25px;
+  }
+  .swiper-slide {
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  img {
+    border-radius: 20px;
+    max-width: 100%;
+  }
+
+}
+.top {
+  #wrap {
+    padding-top: 150px;
+    @include SP {
+      padding-top: 70px;
+    }
+  }
+}
+.wrap-bvslide {
+  padding: 0 0 48px;
+  @include SP {
+    padding: 0 0 20px;
+  }
+}
+.box-bvslide {
+  @include flexbox();
+  // @include flex-wrap(wrap);
+  margin: 0 -12px;
+  @include SP {
+    margin: 0 -3px;
+  }
+}
+.item-bvslide {
+  width: 20%;
+  padding: 0 12px;
+  @include SP {
+    width: calc(100% / 3);
+    margin-bottom: 10px;
+    padding: 0 3px;
+  }
+  .img {
+    @include aspect-ratio(220,110);
+    box-shadow: rgba(50, 50, 93, 0.25) 0px 6px 12px -2px, rgba(0, 0, 0, 0.3) 0px 3px 7px -3px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    @include SP {
+      border-radius: 5px;
+    }
+  }
+  .ttl-01 {
+    background: linear-gradient(to right, #0B4A0B, #239F40);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 14px;
+    font-weight: 500;
+    text-align: center;
+    line-height: 18px;
+    @include SP {
+      font-size: 9px;
+      line-height: 12px;
+    }
+  }
+  .ttl-02 {
+    background: linear-gradient(to right, #0B4A0B, #239F40);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 18px;
+    font-weight: 900;
+    text-align: center;
+
+    @include SP {
+      font-size: 11px;
+      line-height: 14px;
+    }
+  }
+}
+
+
+.wrap-about {
+  margin-bottom: 65px;
+  @include SP {
+    @include flexbox();
+    @include flex-wrap(wrap);
+    flex-direction: column-reverse;
+  }
+}
+.box-about {
+  @include flexbox();
+  @include align-items(center);
+  @include flex-wrap(wrap);
+  @include SP {
+    flex-direction: column-reverse;
+  }
+  .img {
+    width: 32.778%;
+    img {
+      width: 100%;
+    }
+    @include SP {
+      width: 100%;
+    }
+  }
+  .info {
+    width: 67.222%;
+    padding-right: 20px;
+    text-align: justify;
+    @include SP {
+      width: 100%;
+      padding: 15px;
+    }
+    .ttl {
+      @include font(36, 50, "", 900);
+      text-align: center;
+      font-style: italic;
+      margin-bottom: 48px;
+      strong, b {
+        color: #239F40;
+      }
+      @include max-screen(1200px) {
+        font-size: 2.5em;
+      }
+      @include max-screen(992px) {
+        font-size: 1.8em;
+      }
+      @include SP {
+        font-size: 1.3em;
+      }
+      @include max-screen(500px) {
+        font-size: 1.1em;
+      }
+      @include SP {
+        margin-bottom: 20px;
+      }
+    }
+    .content {
+      @include font(16, 20, "", 400);
+      margin-bottom: 30px;
+      @include SP {
+        font-size: 15px;
+        margin-bottom: 20px;
+      }
+      p {
+        margin-bottom: 16px;
+        &:last-child {
+          padding-right: 40%;
+          text-align: initial;
+          @include SP {
+            padding: 0;
+          }
+        }
+      }
+    }
+    .btn-about {
+      a {
+        @include font(24, 20, "", 700);
+        color: #239F40;
+        text-transform: uppercase;
+        display: inline-block;
+        background-image: url('data:image/svg+xml,<svg width="10" height="24" viewBox="0 0 10 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 11.9996L0.25 23.691L0.250001 0.30829L10 11.9996Z" fill="%23239F40"/></svg>');
+        background-repeat: no-repeat;
+        background-position: right center;
+        padding-right: 20px;
+        @include SP {
+          font-size: 18px;
+          background-size: contain;
+        }
+      }
+    }
+  }
+}
+
+.box-certifi {
+  background-color: #239F40;
+  @include SP {
+    background-color: transparent;
+    position: relative;
+    padding-top: 20px;
+    &:after {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      content: '';
+      background-color: #239F40;
+      z-index: -1;
+    }
+    .inner {
+      padding: 0;
+    }
+  }
+  .box-certifi--v2 {
+    padding: 20px 30px;
+    color: #fff;
+    @include flexbox();
+    @include align-items(flex-end);
+    @include flex-wrap(wrap);
+    position: relative;
+    @include SP {
+      padding: 0;
+    }
+  }
+  .img-certifi {
+    width: 12%;
+    @include SP {
+      width: 20%;
+      padding-bottom: 6%;
+    }
+  }
+  .conttent {
+    width: 60%;
+    padding-left: 3%;
+    @include SP {
+      width: 60%;
+      padding-bottom: 4%;
+      overflow: hidden;
+    }
+    .ttl {
+      @include font(18,24,"",300);
+      margin-bottom: 25px;
+      strong, b {
+        font-weight: 900;
+      }
+      @include SP {
+        padding-right: 0;
+        font-size: 10px;
+        margin-bottom: 4px;
+      }
+    }
+    .ttl2 {
+      @include font(16,24,"",400);
+      text-align: right;
+      @include SP {
+        font-size: 8px;
+        padding-right: 10px;
+      }
+      strong, b {
+        font-weight: 900;
+      }
+    }
+  }
+  .img-chair {
+    position: absolute;
+    width: 28.195%;
+    right: 0;
+    bottom: 0;
+    @include SP {
+      width: 20%;
+      position: static;
+    }
+  }
+}
+
+.wrap-thongtinnoibat {
+  margin-bottom: 65px;
+}
+.box-thongtinnoibat {
+  @include flexbox();
+  @include flex-wrap(wrap);
+  margin: 0 -8px;
+  .item-thongtinnoibat-box {
+    position: relative;
+    border-radius: 25px;
+    overflow: hidden;
+  }
+  .item-thongtinnoibat {
+    padding: 0 8px;
+    width: 25%;
+    @include SP {
+      width: 50%;
+      margin-bottom: 20px;
+    }
+    .img {
+      @include aspect-ratio(338, 426);
+      &::after {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(180.04deg, rgba(0, 0, 0, 0) 50%, #239F40 78.27%);
+        content: '';
+      }
+    }
+    .info {
+      color: #fff;
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      padding: 25px;
+      @include SP {
+        padding: 10px;
+      }
+    }
+    .ttl {
+      @include font(20, 25,"", 900);
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      @include SP {
+        font-size: 15px;
+      }
+    }
+    .desc {
+      @include font(15, 18,"", 400);
+      @include SP {
+        font-size: 13px;
+      }
+      @include max-screen(550px) {
+        display: none;
+      }
+    }
+  }
+}
+.banner-top {
+  margin-bottom: 60px;
+}

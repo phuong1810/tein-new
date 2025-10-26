@@ -1,0 +1,187 @@
+@charset "utf-8";
+@import "../utility/*";
+.contact {
+  .error-captcha {
+    margin: 40px 0 !important;
+  }
+  .c-submv {
+    .c-breadcrumb {
+      @include SP {
+        margin-top: 0;
+      }
+    }
+  }
+
+  .inner-contact {
+    max-width: 1008px;
+    padding: 0 20px;
+    margin: 0 auto;
+  }
+  .box-step-img {
+    text-align: center;
+    margin: 26px 0 11px;
+    @include SP {
+      margin: 44px 0 11px;
+    }
+  }
+  .txtContact01 {
+    .t0b10 {
+      color: #000;
+      @include font(16,32,50,500);
+      margin-bottom: 8px;
+      @include SP {
+        @include font(14,30,50,500);
+        margin-bottom: 10px;
+        margin-top: 12px;
+      }
+    }
+    .t0b20 {
+      background: $color_gray6;
+      padding: 20px 20px;
+      border-radius: 8px;
+      @include SP {
+        padding: 12px 22px 12px 8px;
+        overflow: hidden;
+        height: 140px;
+        .simplebar-track.simplebar-vertical {
+          background: #fff;
+          width: 5px;
+          top: 0;
+          height: 100%;
+          right: -15px;
+          .simplebar-scrollbar:before {
+            width: 100%;
+            background: #BDBDBD;
+            border-radius: 10px;
+            opacity: 1;
+            top: 0;
+            left: 0;
+          }
+        }
+        > div {
+          height: 116px;
+        }
+      }
+      .item {
+        position: relative;
+        padding-left: 20px;
+        @include font(12,20,50,500);
+        a {
+          text-decoration: underline;
+        }
+        @include SP {
+          padding-left: 24px;
+        }
+        &:before {
+          position: absolute;
+          content: '※';
+          @include font(12,20,50,500);
+          color: $color_red;
+          top: 0;
+          left: 0;
+
+        }
+      }
+    }
+  }
+  .txtContact02 {
+    @include font(18,26,50,700);
+    color: #000;
+    text-align: center;
+    margin: 41px 0 40px;
+    @include SP {
+      @include font(14,30,50);
+      margin: 29px 0 40px;
+    }
+  }
+  .taC {
+    text-align: center;
+    margin: 16px 0 119px;
+    @include SP {
+      margin: 10px 0 99px;
+    }
+  }
+  .contactform {
+    position: relative;
+    &:before {
+      position: absolute;
+      top: 41%;
+      bottom: 0;
+      left: 0;
+      margin: auto;
+      background: url($img_url + "img/contact/bg-after.png") no-repeat;
+      background-size: contain;
+      content: '';
+      width: 26.145%;
+      height: 74.476%;
+      z-index: -1;
+      @include SP {
+        display: none;
+      }
+    }
+  }
+
+  .btnConfirm{
+    -webkit-appearance: none;
+    appearance: none;
+    border: none;
+    background: transparent;
+    margin: 0;
+    padding: 0;
+    @include SP {
+      p {
+        padding: 12px 20px 12px 20px;
+        span {
+          @include font(15,22,"",700);
+          margin-right: 20px;
+        }
+      }
+    }
+  }
+  .btnConfirm[disabled] {
+    opacity: 0.5;
+    pointer-events: none;
+  }
+  .pcheckboxaccept {
+    padding-right: 45px;
+    margin-bottom: 25px;
+    @include SP {
+      padding-right: 0;
+      label {
+        width: 100%;
+      }
+      .ct-input {
+        margin-right: 8px;
+      }
+    }
+  }
+  &.contact-captcha {
+    .g-recaptcha {
+      margin: 13px auto;
+      @include SP {
+        margin: 8px auto 17px;
+      }
+      > div {
+        margin: 0 auto;
+      }
+      .rc-anchor {
+        border-radius: 8px;
+      }
+    }
+  }
+
+  .t20b20 {
+    @include flexbox();
+    @include align-items(center);
+    @include justify-content(center);
+    margin: 40px 0 42px;
+    @include SP {
+      margin: 20px 0 88px;
+      @include flex-wrap(wrap);
+      @include flex-direction(column-reverse);
+    }
+  }
+  .t30b20 {
+    margin-top: 30px;
+  }
+}

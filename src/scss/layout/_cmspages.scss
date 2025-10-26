@@ -1,0 +1,367 @@
+@charset "UTF-8";
+/* =WordPress Core
+-------------------------------------------------------------- */
+.alignnone {
+  margin: 5px 0 20px;
+}
+
+.aligncenter,
+div.aligncenter {
+  display: block;
+  margin: 5px auto 5px auto;
+}
+
+.alignright {
+  float: right;
+  margin: 5px 0 20px auto;
+}
+
+.alignleft {
+  float: left;
+  margin: 5px auto 20px 0;
+}
+
+a img.alignright {
+  float: right;
+  margin: 5px 0 20px auto;
+}
+
+a img.alignnone {
+  margin: 5px 0 20px;
+}
+
+a img.alignleft {
+  float: left;
+  margin: 5px auto 20px 0;
+}
+
+a img.aligncenter {
+  display: block;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.wp-caption {
+  background: #fff;
+  border: 1px solid #f0f0f0;
+  max-width: 96%; /* Image does not overflow the content area */
+  padding: 5px 3px 10px;
+  text-align: center;
+}
+
+.wp-caption.alignnone {
+  margin: 5px 0 20px;
+}
+
+.wp-caption.alignleft {
+  margin: 5px auto 20px 0;
+}
+
+.wp-caption.alignright {
+  margin: 5px 0 20px auto;
+}
+
+.wp-caption img {
+  border: 0 none;
+  height: auto;
+  margin: 0;
+  max-width: 98.5%;
+  padding: 0;
+  width: auto;
+  border-radius: 8px;
+}
+
+.wp-caption p.wp-caption-text {
+  font-size: 11px;
+  line-height: 17px;
+  margin: 0;
+  padding: 0 4px 5px;
+}
+
+.wp-video {
+  max-width: 100%;
+  margin-bottom: 40px;
+  video {
+    max-width: 100%;
+    height: auto;
+  }
+}
+
+.cms-content {
+  -webkit-text-size-adjust: none;
+  -ms-text-size-adjust: none;
+  word-wrap: break-word;
+  @include clearfix;
+  ul {
+    @include font(16,32,0.05,500);
+    @include PC {
+      padding-left: 6px;
+    }
+    @include SP {
+      @include font(14,30);
+      padding-left: 11px;
+    }
+    &[style*="list-style-type: circle;"] {
+      li {
+        list-style-type: circle;
+      }
+    }
+    &[style*="list-style-type: square;"] {
+      li {
+        list-style-type: square;
+      }
+    }
+    li {
+      position: relative;
+      @include PC {
+        padding-left: 14px;
+      }
+      @include SP {
+        padding-left: 9px;
+      }
+      &:before {
+        content: "";
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        background: #46433D;
+        border-radius: 100%;
+        left: 0;
+        @include PC {
+          top: 13px;
+        }
+        @include SP {
+          top: 9px;
+        }
+      }
+    }
+    + h4 {
+      @include PC {
+        margin-top: 31px;
+      }
+      @include SP {
+        margin-top: 13px;
+      }
+    }
+  }
+  ol {
+    counter-reset: my-sec-counter;
+    padding-left: 2px;
+    &[style*="list-style-type: lower-roman;"] {
+      li {
+        list-style-type: lower-roman;
+      }
+    }
+    &[style*="list-style-type: lower-alpha;"] {
+      li {
+        list-style-type: lower-alpha;
+      }
+    }
+    &[style*="list-style-type: lower-greek;"] {
+      li {
+        list-style-type: lower-greek;
+      }
+    }
+    &[style*="list-style-type: upper-alpha;"] {
+      li {
+        list-style-type: upper-alpha;
+      }
+    }
+    &[style*="list-style-type: upper-roman;"] {
+      li {
+        list-style-type: upper-roman;
+      }
+    }
+    li {
+      position: relative;
+      @include font(16,32,0.05,500);
+      counter-increment: my-sec-counter;
+      @include PC {
+        padding-left: 38px;
+      }
+      @include SP {
+        @include font(14,30);
+        padding-left: 24px;
+        margin-right: -2px;
+      }
+      &:not(:last-child) {
+        margin-bottom: 16px;
+      }
+      &:before {
+        content: counter(my-sec-counter);
+        position: absolute;
+        left: 0;
+        @include font(16,20,0.05,700);
+        text-align: center;
+        color: #fff;
+        background: $color_red;
+        border-radius: 100%;
+        @include PC {
+          top: 5px;
+          width: 22px;
+          height: 22px;
+        }
+        @include SP {
+          @include font(14px,16);
+          top: 7px;
+          width: 17px;
+          height: 17px;
+        }
+      }
+    }
+    + h3 {
+      margin-top: 48px;
+      @include SP {
+        margin-top: 20px;
+      }
+    }
+  }
+  p {
+    @include font(16,32,0.05,500);
+    @include SP {
+      @include font(14,22);
+    }
+    + h2 {
+      @include PC {
+        margin-top: 52px;
+      }
+      @include SP {
+        margin-top: 20px;
+      }
+    }
+    + h4 {
+      margin-top: 10px;
+    }
+  }
+  h2 {
+    @include font(32,46,0.05,700);
+    border-bottom: solid 2px $color_red;
+
+    @include PC {
+      padding-bottom: 16px;
+      margin: 40px 0;
+    }
+    @include SP {
+      @include font(24,35);
+      padding-bottom: 8px;
+      margin: 30px 0;
+    }
+   + ol {
+      margin-top: 20px;
+   }
+  }
+  h3 {
+    position: relative;
+    @include font(26,30,0.05,700);
+    @include PC {
+      padding-left: 24px;
+      margin: 40px 0;
+    }
+    @include SP {
+      @include font(20,30);
+      padding-left: 16px;
+      margin: 20px 0;
+    }
+    &:before {
+      content: "";
+      position: absolute;
+      background: $color_red;
+      left: 0;
+      @include PC {
+        width: 4px;
+        height: calc(100% + 10px);
+        top: -5px;
+      }
+      @include SP {
+        width: 2px;
+        height: calc(100% + 6px);
+        top: -1px;
+      }
+    }
+    + p {
+      @include PC {
+        margin-top: 40px;
+      }
+      @include SP {
+        margin-top: 15px;
+      }
+    }
+  }
+  h4 {
+    position: relative;
+    @include font(18,20,0.05,700);
+    @include PC {
+      padding-left: 20px;
+      &:before {
+        content: "";
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        background: $color_body;
+        top: 6px;
+        left: 0;
+      }
+    }
+    @include SP {
+      @include font(20,30);
+    }
+    + ul {
+      @include PC {
+        margin-top: 7px;
+      }
+      @include SP {
+        margin-top: -3px;
+      }
+    }
+    + p {
+      margin-top: 10px;
+    }
+  }
+  span[style*="text-decoration: underline"] {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  a {
+    color: $color_blue;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  blockquote {
+    border: solid 1px $color_gray4;
+    @include PC {
+      border-radius: 8px;
+      padding: 32px 24px 26px;
+      margin-top: 20px;
+    }
+    @include SP {
+      border-radius: 4px;
+      padding: 8px 19px 13px;
+      margin-top: 20px;
+    }
+    + h2 {
+      margin-top: 52px;
+      @include SP {
+        margin-top: 26px;
+      }
+    }
+  }
+  iframe {
+    max-width: 100% !important;
+  }
+  img {
+    max-width: 100%;
+    height: auto;
+    max-height: 100%;
+    width: auto;
+    border-radius: 8px;
+  }
+  table {
+    table-layout: fixed;
+    border: 1px solid $color_body;
+    margin-bottom: 40px;
+    td,
+    th {
+      border: 1px solid $color_body;
+    }
+  }
+}

@@ -1,0 +1,674 @@
+@charset "utf-8";
+@import "../utility/*";
+.page-form {
+  // BASE ON FORM DEFAULT
+  .errMsg {
+    margin-left: 1em;
+    padding-bottom: 1px;
+    display: block;
+    line-height: 1.4;
+    text-indent: -0.9em;
+  }
+  .formError {
+    padding-bottom: 13px;
+    display: block;
+  }
+  .formError .formErrorClose {
+    border: solid #252525 2px;
+    display: block;
+    width: 16px;
+    height: 16px;
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    color: #efefef;
+    background: #333;
+    font-weight: bold;
+    text-align: center;
+    line-height: middle;
+    cursor: pointer;
+    z-index: 2;
+    border-radius: 9px 9px 9px 9px;
+    box-shadow: 1px -1px 3px #888;
+  }
+  .formError .formErrorClose:hover {
+    background: #666;
+  }
+  .fixed .formErrorClose {
+    display: none;
+  }
+  .formError .formErrorContent {
+    padding: 6px 10px;
+    position: relative;
+    color: #fff;
+    background: #252525;
+    font-family: "Lucida Sans Unicode", "Lucida Grande", Arial, Helvetica,
+      "ヒラギノ丸ゴ Pro W4", HiraMaruPro-W4, "ヒラギノ角ゴ Pro W3", "メイリオ",
+      Meiryo, Osaka, sans-serif;
+    font-size: 11px;
+    margin: 0 0;
+    z-index: 1;
+    border-radius: 3px;
+    box-shadow: 0px 0px 6px #888;
+  }
+  .fixed .formErrorContent {
+    margin-top: 0.5em;
+    background: #f60;
+    margin: 0 0 30px 0;
+    border-radius: none;
+    box-shadow: none;
+  }
+  .fadeOut {
+    opacity: 0.2;
+  }
+  .hid_url {
+    display: none;
+  }
+  // BASE ON FORM DEFAULT
+  .form-step {
+    text-align: center;
+    margin-bottom: 67px;
+  }
+  .tableContact {
+    width: 100%;
+    margin: 0 0 9px;
+    font-size: 15px;
+    text-align: left;
+    @include SP {
+      margin: 2px 0 3px;
+    }
+
+    td,
+    th {
+      vertical-align: middle;
+      @include font(16,32,50,500);
+      padding: 13px 0;
+      @include SP {
+        @include font(14,30,50);
+
+      }
+    }
+    th {
+      width: 298px;
+      @include SP {
+        display: block;
+        width: 100%;
+        @include flexbox();
+        @include flex-direction(row-reverse);
+        @include justify-content(flex-end);
+        @include align-items(center);
+        padding: 13px 0 0;
+      }
+      .note {
+        padding-left: 48px;
+        position: relative;
+        top: -2px;
+        color: $color_gray3;
+        @include SP {
+          padding-left: 8px;
+          top: 0;
+        }
+      }
+    }
+    td {
+      width: calc(100% - 298px);
+      position: relative;
+      @include SP {
+        width: 100%;
+        display: block;
+        padding: 4px 0 0;
+      }
+    }
+    @include PC {
+      .pd-check {
+        padding-top: 29px;
+        padding-bottom: 0;
+      }
+      .pd-check2 {
+        padding: 7px 0 10px;
+      }
+      .pd-check3 {
+        padding: 10px 0 10px;
+      }
+      .pd-check4 {
+        vertical-align: text-bottom;
+        padding-top: 10px;
+      }
+    }
+    @include SP {
+      .pd-check {
+        em {
+          margin-left: 19px;
+        }
+
+      }
+      .pd-check2 {
+        padding: 12px 0 0;
+      }
+      .pd-check4 {
+        padding: 0;
+        em {
+          order: 1;
+          margin-left: 0;
+          margin-right: 8px;
+        }
+      }
+    }
+    textarea,
+    input[type="text"],
+    input[type="email"],
+    input[type="number"],
+    input[type="tel"],
+    input[type="url"] {
+      width: 100%;
+      color:#252525;
+      padding: 7px 20px;
+      border: #ABA9A9 solid 1px;
+      border-radius: 8px;
+      @include font(15);
+      @include SP {
+        @include font(14);
+        padding: 8px 11px;
+        border-radius: 5px;
+      }
+      &::-webkit-input-placeholder,
+      &::placeholder {
+        color: $color_gray3;
+      }
+    }
+    input[type=number] {
+      -moz-appearance: textfield;
+    }
+    textarea {
+      height: 96px;
+      padding: 7px 20px;
+      border: none;
+      color: #222;
+      border: #ABA9A9 solid 1px;
+      margin-top: 15px;
+      &::-webkit-scrollbar {
+        width: 5px; /* Độ rộng của thanh cuộn */
+        border-radius: 20px; /* Làm bo góc thanh cuộn */
+      }
+      &::-webkit-scrollbar-thumb {
+          background-color: #ccc; /* Màu thanh trượt */
+          border-radius: 20px;
+      }
+      @include SP {
+        padding: 8px 11px;
+        height: 139px;
+      }
+    }
+    .textarea-wrapper {
+      border-radius: 8px;
+      overflow: hidden;
+      border: $color_gray4 solid 1px;
+    }
+    select {
+      -webkit-appearance: none;
+      appearance: none;
+      border: 1px solid #aaa;
+      padding: 10px;
+    }
+
+    button, input[type="submit"] {
+      height: 51px;
+      margin: 20px auto 0;
+      padding: 0 34px;
+      background: #239F40;
+      color: #fff;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+    }
+    .w-i {
+      height: 21px;
+      width: 41px;
+      display: inline-block;
+      margin-right: 8px;
+    }
+    em {
+      color: #fff;
+      font-style: normal;
+      background: $color_red;
+      @include font(12,17,30,700);
+      height: 21px;
+      width: 41px;
+      display: inline-block;
+      text-align: center;
+      border-radius: 86px;
+      margin-right: 8px;
+      padding: 2px 8px;
+      position: relative;
+      top: -1px;
+      @include SP {
+        margin-right: 0;
+        @include font(10,12,50,500);
+        height: 16px;
+        width: 37px;
+        top: 0px;
+        margin-left: 8px;
+      }
+    }
+    .col-12 {
+      margin-bottom: 10px;
+    }
+  }
+
+  // for step 2
+  &.form-confirm {
+    .c-submv {
+      .c-submv__box {
+        height: auto;
+        @include SP {
+          height: auto;
+        }
+      }
+    }
+    header {
+      height: 76px;
+      .layerMenu {
+        display: none;
+      }
+      #logo a {
+        pointer-events: none;
+      }
+    }
+    .hamberger {
+      display: none;
+    }
+    #footer {
+      padding: 0;
+      .box-footer, .inner-footer  {
+        display: none;
+      }
+    }
+    .bg-form-block {
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: left center;
+      position: absolute;
+      max-width: 341px;
+      max-height: 787px;
+      width: 31.86%;
+      height: 54%;
+      top: 9%;
+      pointer-events: none;
+      @include SP {
+        display: none;
+      }
+    }
+    .tableContact {
+      border-top: 1px solid $color_gray4;
+      tr {
+        border-bottom: 1px solid $color_gray4;
+      }
+      th, td {
+        padding: 31px 0;
+        @include SP {
+          padding: 11px 0 20px;
+          vertical-align: top;
+        }
+      }
+      th {
+        @include SP {
+          width: 140px;
+          display: table-cell;
+        }
+      }
+      td {
+        @include SP {
+          width: calc(100% - 140px);
+          display: table-cell;
+        }
+      }
+      .pd-check {
+        @include PC {
+          th, td {
+            padding: 32px 0;
+          }
+        }
+      }
+      .pd-check3 {
+        @include PC {
+          th, td {
+            padding: 32px 0;
+          }
+        }
+      }
+      .pd-check5 {
+        @include PC {
+          th, td {
+            padding: 32px 0;
+          }
+        }
+      }
+      .pd-check7 {
+        @include PC {
+          th, td {
+            padding: 32px 0;
+          }
+        }
+      }
+      .vertical-align-top {
+        vertical-align: top;
+      }
+      .vertical-align-top2 {
+        th, td {
+          @include SP {
+            padding: 19px 0;
+          }
+        }
+      }
+    }
+    .btn-confirm {
+      margin: 0 15px;
+      @include SP {
+        margin: 0 15px 12px;
+      }
+    }
+    .confirmform {
+      position: relative;
+    }
+  }
+
+  // for step 3
+  &.form-thanks {
+    .c-submv {
+      .c-submv__box {
+        height: auto;
+        @include SP {
+          height: auto;
+        }
+      }
+    }
+    .thanks-main {
+      text-align: center;
+      justify-content: flex-start;
+      .img-complete {
+        margin: 26px 0 24px;
+      }
+      .img-err {
+        margin: 43px 0 29px;
+        img {
+          margin-right: 20px;
+        }
+      }
+      &__ttl {
+        @include font(36, 50, 50, 700);
+        margin-bottom: 13px;
+        @include SP {
+          @include font(20, 30, 50);
+        }
+      }
+      &__txt {
+        @include font(16, 32, 50, 500);
+        margin-bottom: 20px;
+        @include SP {
+          @include font(14, 30, 50);
+        }
+      }
+      &__back {
+        margin-bottom: 121px;
+      }
+      &__txt--v2 {
+        margin-bottom: 52px;
+      }
+    }
+    @include SP {
+       .thanks-main {
+        .img-complete {
+          margin: 60px auto 40px;
+          max-width: 159px;
+        }
+        .img-err {
+          margin: 60px auto 40px;
+          img {
+            margin-right: 0;
+          }
+        }
+        &__ttl {
+          @include font(20, 30,50);
+          margin-bottom: 11px;
+        }
+        &__txt {
+          @include font(14, 30,50);
+
+        }
+        &__txt--v2 {
+          margin-bottom: 40px;
+        }
+        &__back {
+          margin-top: 40px;
+          margin-bottom: 100px;
+        }
+      }
+      .tel-sp, .mail-sp {
+        display: none;
+      }
+    }
+  }
+  &.contact-captcha {
+    .bg-form-block {
+      background-size: contain;
+      background-repeat: no-repeat;
+      background-position: left center;
+      position: absolute;
+      max-width: 459px;
+      max-height: 786px;
+      width: 31.86%;
+      height: 55%;
+      top: 26%;
+      pointer-events: none;
+      @include SP {
+        display: none;
+      }
+    }
+    .tableContact {
+      tr {
+        @include SP {
+          &:nth-child(2) {
+            th {
+              padding: 12px 0 0;
+            }
+          }
+          &:nth-child(3) {
+            th {
+              padding: 12px 0 0;
+            }
+          }
+          &:nth-child(4) {
+            th {
+              padding: 12px 0 0;
+            }
+          }
+          &:nth-child(5) {
+            th {
+              padding: 14px 0 0;
+            }
+          }
+          &:nth-child(6) {
+            th {
+              padding: 12px 0 0;
+            }
+          }
+          &:nth-child(7) {
+            th {
+              padding: 12px 0 0;
+            }
+          }
+          &:nth-child(8) {
+            th {
+              padding: 12px 0 0;
+            }
+          }
+        }
+      }
+    }
+  }
+
+}
+
+.pcheckbox {
+  label {
+    display: inline-block;
+    cursor: pointer;
+    outline: none;
+    &:not(:last-child) {
+      @include PC {
+        margin-right: 54px;
+      }
+    }
+    span {
+      @include font(16, 32, 50, 500);
+      width: calc(100% - 38px);
+      color: #000;
+    }
+    @include SP {
+      @include align-items(flex-start);
+      span {
+        @include font(14, 30, 50);
+      }
+    }
+  }
+  input {
+    overflow: hidden;
+    outline: none;
+    width: 0;
+    height: 0;
+    position: absolute;
+    opacity: 0;
+    &[type="checkbox"]:checked + .ct-input {
+      &:after {
+        animation: toggleOnRadio 0.2s ease forwards;
+        width: 18px;
+        height: 18px;
+        border-radius: 3px;
+        transform: translate(-50%, -50%) scale(0);
+      }
+      &:before {
+        border: 1px solid $color_green;
+        background-color: $color_green;
+      }
+    }
+  }
+  .ct-input {
+    position: relative !important;
+    appearance: none;
+    -webkit-appearance: none;
+    margin-right: 10px;
+    overflow: hidden;
+    width: 20px;
+    height: 20px;
+    top: 2px;
+    display: inline-block;
+    @include SP {
+      margin-right: 12px;
+      top: 4px;
+    }
+    // circle
+    &:before {
+      content: "";
+      display: block;
+      width: 20px;
+      height: 20px;
+      border: 1px solid $color_gray4;
+      border-radius: 4px;
+      transition: 0.2s border-color ease;
+    }
+    &:checked:before {
+      transition: 0.5s border-color ease;
+    }
+    &:disabled:before {
+      border-color: #ccc;
+      background-color: #ccc;
+    }
+    // dot
+    &:after {
+      content: "";
+      display: block;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform-origin: 50% 50%;
+      width: 13px;
+      height: 9px;
+      transform: translate(-50%, -50%) scale(0);
+      background-image: url('data:image/svg+xml,<svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.4557 1L5.1224 8.33333L1.78906 5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>');
+      background-size: 100% auto;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    &[type="checkbox"] {
+      &:before {
+        border-radius: 3px;
+      }
+      &:after {
+        transform: translate(-50%, -50%) scale(0);
+      }
+      &:checked:after {
+        animation: toggleOnRadio 0.2s ease forwards;
+      }
+    }
+  }
+  @include max-screen(768px) {
+    @include flex-wrap(wrap);
+    width: 100%;
+    label {
+      width: 46.3%;
+      margin-bottom: 12px;
+    }
+  }
+}
+@keyframes toggleOnRadio {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0);
+  }
+
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.9);
+  }
+
+  100% {
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+}
+.form-danhgia {
+  border: 1px solid #ABA9A9;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  @include PC {
+    padding: 40px;
+  }
+  @include SP {
+    padding: 15px;
+  }
+  .ttl-danhgia {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 24.2px;
+    letter-spacing: -0.18000000715255737px;
+    margin-bottom: 20px;
+  }
+  .note {
+    font-size: 14px;
+    font-weight: 200;
+    line-height: 16.94px;
+    margin-top: 15px;
+    color: #252525;
+  }
+  .bnr-danhgia {
+    text-align: right;
+
+    @include SP{
+      margin-top: -70px;
+    }
+  }
+}
+.contactform {
+  position: relative;
+  z-index: 12;
+}

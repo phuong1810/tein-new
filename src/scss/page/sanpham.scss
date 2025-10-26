@@ -1,0 +1,79 @@
+@charset 'UTF-8';
+@import '../utility/*';
+
+.products-post {
+  @include flexbox();
+  @include flex-wrap(wrap);
+  margin: 0 auto;
+  max-width: 1224px;
+  @include max-screen(1440px) {
+    margin: 0 -10px;
+  }
+  @include max-screen(1024px) {
+    margin: 0 -5px;
+  }
+  @include max-screen(450px) {
+    margin: 0;
+  }
+}
+.item-product {
+  width: 25%;
+  padding: 0;
+  max-width: inherit;
+  margin-bottom: 56px;
+  @include max-screen(1440px) {
+    padding: 0 10px;
+  }
+  @include max-screen(1440px) {
+    padding: 0 10px;
+    margin-bottom: 30px;
+  }
+  @include max-screen(1024px) {
+    padding: 0 5px;
+  }
+  @include max-screen(992px) {
+    width: calc(100% / 3);
+  }
+  @include SP {
+    width: 50%;
+    max-width: inherit;
+  }
+  // @include max-screen(450px) {
+  //   width: 100%;
+  // }
+}
+.item-product--v3 {
+  width: 100%;
+  height: 100%;
+}
+.item-product--v2 {
+  max-width: 264px;
+  border: 1px solid #D9D9D966;
+  border-radius: 16px;
+  padding: 24px;
+  margin: 0 auto;
+  transition: 0.3s;
+  height: 100%;
+  @include max-screen(992px) {
+    padding: 15px;
+  }
+  @include SP {
+    max-width: inherit;
+  }
+  @include HOVER {
+    border: 1px solid #239F40;
+  }
+  .item-pro {
+    @include SP {
+      max-width: inherit;
+    }
+  }
+
+}
+.sanpham {
+  @include SP {
+    .c-submv .c-submv__box {
+      margin-bottom: 0;
+    }
+  }
+}

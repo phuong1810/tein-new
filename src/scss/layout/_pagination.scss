@@ -1,0 +1,99 @@
+.c-pagebtn {
+  overflow: hidden;
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.wp-pagenavi {
+  text-align: center;
+  font-size: 0;
+  letter-spacing: 0;
+  position: relative;
+  padding: 4px 0;
+  span, a {
+    display:inline-block;
+    vertical-align: top;
+    color: $color_body;
+    text-align:center;
+    @include font(16,"",0,500);
+    line-height: 38px;
+    box-shadow: 0px 1px 3px 0px #8484845E;
+    width: 40px;
+    height: 40px;
+    border-radius: 4px;
+    margin: 0 6px;
+    @include SP {
+      @include font(16,"");
+    }
+  }
+  a {
+    @include add_prefix(transition, 0.3s ease-in-out color);
+    @include HOVER {
+      opacity: 1;
+      color: #239F40;
+    }
+  }
+  .page {
+    position: relative;
+  }
+  span.current {
+    position: relative;
+    color: #239F40;
+    @include PC {
+      top: 1px;
+    }
+    @include SP {
+      @include font(16,"");
+      top: 2px;
+    }
+  }
+  .pages, .last, .first {
+    display: none;
+  }
+  .extend {
+    width: 41px;
+    margin-right: 10px;
+  }
+  .previouspostslink, .nextpostslink {
+    box-shadow: none;
+    position: relative;
+    font-size: 0;
+    letter-spacing: 0;
+    width: 40px;
+    height: 40px;
+    display: inline-block;
+    position: relative;
+    transition: all 0.3s cubic-bezier(0.4, 0, 1, 1);
+    overflow: hidden;
+    &:after{
+      position: absolute;
+      content: '';
+      width: 10px;
+      height: 16px;
+      top: 0;
+      right: 0;
+      left: 0;
+      bottom: 0;
+      margin: auto;
+      transition: all 0.15s cubic-bezier(0.4, 0, 1, 1);
+      background-image: url('data:image/svg+xml,<svg width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 14L2 8L8 2" stroke="%23239F40" stroke-width="2.5" stroke-linecap="round"/></svg>');
+      background-repeat: no-repeat;
+      background-position: center center;
+    }
+    @include HOVER {
+      background-color: #239F40;
+      &:after{
+        background-image: url('data:image/svg+xml,<svg width="10" height="16" viewBox="0 0 10 16" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 14L2 8L8 2" stroke="%23fff" stroke-width="2.5" stroke-linecap="round"/></svg>');
+      }
+    }
+  }
+  .nextpostslink {
+    transform: rotate(180deg);
+  }
+  .extend {
+
+    &:last-of-type {
+      display: none;
+    }
+  }
+}
